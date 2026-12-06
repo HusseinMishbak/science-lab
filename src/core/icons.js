@@ -1,5 +1,6 @@
 // أيقونات مسطحة بسيطة لبطاقات التجارب. SVG داخلي بلا ملفات خارجية.
 export const ICONS = {
+  molecule: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 40l14-14 14 14" stroke="#B07A4A" stroke-width="5" fill="none"/><circle cx="32" cy="24" r="11" fill="#3C7BE2"/><circle cx="16" cy="42" r="8" fill="#E2453C"/><circle cx="48" cy="42" r="8" fill="#E2453C"/></svg>`,
   atom: `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="#18314B" stroke-width="3"/><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="#287C69" stroke-width="3" transform="rotate(60 32 32)"/><circle cx="32" cy="32" r="6" fill="#E2453C"/><circle cx="58" cy="32" r="4" fill="#3C7BE2"/></svg>`,
   equation: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="14" cy="32" r="8" fill="#F2A65A"/><circle cx="30" cy="32" r="6" fill="#287C69"/><path d="M38 32h12m-5-5 5 5-5 5" stroke="#18314B" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="56" cy="32" r="5" fill="#18314B"/></svg>`,
   quake: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 34h10l4-10 6 20 6-28 6 30 5-18 4 6h15" fill="none" stroke="#B5462E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="6" y="48" width="52" height="8" rx="3" fill="#18314B"/></svg>`,
