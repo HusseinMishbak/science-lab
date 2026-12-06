@@ -17,6 +17,7 @@ const lab = (id, chapter, chapterTitle, lesson, title, icon) =>
 
 export const LABS = [
   lab('g6-sci-reaction', 6, C6, 'مفهوم التفاعل الكيميائي', 'مختبر التفاعل الكيميائي', 'flask'),
+  lab('g6-sci-equation', 6, C6, 'التعبير عن التفاعل الكيميائي', 'اكتب التفاعل الكيميائي', 'equation'),
   lab('g6-sci-mass-weight', 7, C7, 'الكتلة والوزن', 'الميزان النابضي في الكواكب', 'spring'),
   lab('g6-sci-lever', 7, C7, 'العتلة', 'توازن العتلة', 'lever'),
   lab('g6-sci-circuit', 8, C8, 'إنتاج الطاقة الكهربائية', 'الدارة الكهربائية البسيطة', 'battery'),
