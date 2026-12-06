@@ -16,6 +16,7 @@ const lab = (id, chapter, chapterTitle, lesson, title, icon) =>
   ({ id, chapter, chapterTitle, lesson, title, icon, path: `labs/${id}/` });
 
 export const LABS = [
+  lab('g6-sci-seeds', 1, C1, 'التكاثر بالبذور', 'إنبات البذرة', 'seed'),
   lab('g6-sci-nerves', 3, C3, 'الجهاز العصبي', 'الدماغ والأعصاب', 'brain'),
   lab('g6-sci-skeleton', 3, C3, 'الجهاز الهيكلي', 'الجمجمة والعظام', 'bone'),
   lab('g6-sci-muscles', 3, C3, 'الجهاز العضلي', 'كيف تعمل العضلة', 'muscle'),

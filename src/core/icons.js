@@ -1,5 +1,6 @@
 // أيقونات مسطحة بسيطة لبطاقات التجارب. SVG داخلي بلا ملفات خارجية.
 export const ICONS = {
+  seed: `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="40" rx="14" ry="10" fill="#C98B6B"/><path d="M32 30q2-12-4-20" stroke="#5E9E45" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="12" rx="9" ry="5" fill="#5E9E45" transform="rotate(-25 22 12)"/><path d="M32 50q-2 6 2 10" stroke="#18314B" stroke-width="3" fill="none"/></svg>`,
   sound: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 12v22q8 8 16 0V12" fill="none" stroke="#18314B" stroke-width="4" stroke-linecap="round"/><path d="M22 40v14" stroke="#18314B" stroke-width="4"/><path d="M40 18a14 14 0 0 1 0 20M47 12a22 22 0 0 1 0 32" fill="none" stroke="#3C7BE2" stroke-width="3.5" stroke-linecap="round"/></svg>`,
   muscle: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50V24l10-12h8l-4 10 10 4c10 0 16 8 14 16-2 6-10 8-16 6l-8-4-6 6z" fill="#F2A65A" stroke="#18314B" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
   bone: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 14a6 6 0 0 0-8 8l2 2 22 22 2 2a6 6 0 0 0 8 8 6 6 0 0 0 8-8 6 6 0 0 0-8-8l-2-2-22-22-2-2a6 6 0 0 0-8-8z" fill="#EDE6D6" stroke="#18314B" stroke-width="3"/></svg>`,
