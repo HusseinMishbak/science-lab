@@ -11,5 +11,6 @@ export const LABS = [
   lab('g6-sci-lever', 7, C7, 'العتلة', 'توازن العتلة', 'lever'),
   lab('g6-sci-circuit', 8, C8, 'إنتاج الطاقة الكهربائية', 'الدارة الكهربائية البسيطة', 'battery'),
   lab('g6-sci-conductors', 8, C8, 'المواد الموصلة والعازلة', 'فاحص التوصيل', 'bulb'),
+  lab('g6-sci-light-shadow', 9, C9, 'المواد الشفافة والمعتمة', 'الضوء والظل', 'shadow'),
   lab('g6-sci-optics', 9, C9, 'المرايا والعدسات', 'منضدة البصريات', 'lens'),
 ];
