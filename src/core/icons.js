@@ -1,5 +1,6 @@
 // أيقونات مسطحة بسيطة لبطاقات التجارب. SVG داخلي بلا ملفات خارجية.
 export const ICONS = {
+  quake: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 34h10l4-10 6 20 6-28 6 30 5-18 4 6h15" fill="none" stroke="#B5462E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="6" y="48" width="52" height="8" rx="3" fill="#18314B"/></svg>`,
   plates: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40h22l4-12 4 12h22v14H6z" fill="#B98A55"/><path d="M28 40l4-12 4 12" fill="#8BC48A"/><path d="M10 22l12 4M54 22l-12 4" stroke="#18314B" stroke-width="3" stroke-linecap="round"/><path d="M20 22l3 4-4 2M44 22l-3 4 4 2" stroke="#18314B" stroke-width="3" fill="none"/></svg>`,
   galaxy: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 32c0-6 8-8 12-3s1 15-9 16-17-9-14-19 16-15 25-8" fill="none" stroke="#18314B" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="#F2A65A"/><circle cx="50" cy="14" r="2" fill="#287C69"/><circle cx="12" cy="50" r="2" fill="#287C69"/></svg>`,
   candle: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c5 7 6 11 0 16-6-5-5-9 0-16z" fill="#F2A65A"/><rect x="26" y="28" width="12" height="26" rx="3" fill="#18314B"/><path d="M14 56V22q0-6 6-6h24q6 0 6 6v34" fill="none" stroke="#287C69" stroke-width="3" opacity=".7"/></svg>`,
