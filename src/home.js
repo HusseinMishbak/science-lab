@@ -1,5 +1,6 @@
 import { LABS } from './labs/registry.js';
 import { ICONS } from './core/icons.js';
+import { ar } from './core/ar.js';
 
 export function renderHome(root, isDone = () => false) {
   const chapters = [];
@@ -16,7 +17,7 @@ export function renderHome(root, isDone = () => false) {
         <h1>مُخْتَبَرُ عُلُومٍ</h1>
         <p>تَجَارِبُ الْعُلُومِ لِلصَّفِّ السَّادِسِ الِابْتِدَائِيِّ</p>
       </div>
-      <div class="home-stars" aria-label="النُّجُومُ">★ <b>${done}</b>/${LABS.length}</div>
+      <div class="home-stars" aria-label="النُّجُومُ">★ <b>${ar(done)}</b> مِنْ ${ar(LABS.length)}</div>
     </header>
     <main class="home-main">
       ${chapters.map((c) => `
