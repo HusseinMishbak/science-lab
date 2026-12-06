@@ -11,6 +11,7 @@ export default {
   goals: [
     { id: 'closed-circuit', text: 'أضئ المصباح بدارة مغلقة.' },
     { id: 'six-tested', text: 'افحص ست مواد على الأقل، منها موصلة وعازلة.' },
+    { id: 'tap-water', text: 'ضع كأس ماء الحنفية في الفجوة، وأغلق المفتاح.' },
     { id: 'switch-off', text: 'افتح المفتاح والمصباح مضيء، ولاحظ ما يحدث.' },
   ],
   conclude: {

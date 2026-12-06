@@ -1,4 +1,4 @@
-import { s, h, svgRoot, draggable, readout, resetButton, animator, clamp } from '../../core/controls.js';
+import { s, h, svgRoot, draggable, readout, resetButton, animator, clamp, chips } from '../../core/controls.js';
 import { forceNeeded, leverType, EXAMPLES } from './model.js';
 
 const W = 800, H = 520;
@@ -17,15 +17,16 @@ export function mount(stage, tools, api) {
     s('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 4, markerHeight: 4, orient: 'auto-start-reverse' }, s('path', { d: 'M0 0 L10 5 L0 10Z', fill: '#E0712C' })));
   const ground = s('g', {}, s('rect', { x: 0, y: 420, width: W, height: 100, fill: '#CFE3C4' }), s('rect', { x: 0, y: 420, width: W, height: 6, fill: '#B3D0A3' }));
 
-  const st = { fulcrum: 0.5, load: 0.15, effort: 0.85, lift: 0, liftTarget: 0, types: new Set() };
+  const st = { fulcrum: 0.5, load: 0.15, effort: 0.85, lift: 0, liftTarget: 0, types: new Set(), len: 1, lens: new Set() };
 
   const fulcrum = s('g', {},
     s('path', { d: 'M0 0 L-46 120 L46 120Z', fill: '#287C69', stroke: '#1D5C4E', 'stroke-width': 3, 'stroke-linejoin': 'round' }),
     s('rect', { x: -40, y: 116, width: 80, height: 10, rx: 4, fill: '#1D5C4E' }),
     s('text', { y: 158, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: '#18314B' }, 'المرتكز'),
     s('rect', { x: -60, y: -10, width: 120, height: 180, fill: 'transparent' }));
-  const bar = s('g', {}, s('rect', { x: X0 - 20, y: BAR_Y - 14, width: X1 - X0 + 40, height: 28, rx: 10, fill: 'url(#wood)', stroke: '#7A4E1E', 'stroke-width': 3 }),
-    s('path', { d: `M${X0} ${BAR_Y - 4} H${X1}`, stroke: '#E8C08E', 'stroke-width': 3, opacity: 0.6 }));
+  const barRect = s('rect', { x: X0 - 20, y: BAR_Y - 14, width: X1 - X0 + 40, height: 28, rx: 10, fill: 'url(#wood)', stroke: '#7A4E1E', 'stroke-width': 3 });
+  const barLine = s('path', { d: `M${X0} ${BAR_Y - 4} H${X1}`, stroke: '#E8C08E', 'stroke-width': 3, opacity: 0.6 });
+  const bar = s('g', {}, barRect, barLine);
   const load = s('g', {},
     s('rect', { x: -52, y: -100, width: 104, height: 86, rx: 10, fill: 'url(#boxg)', stroke: '#2E3B48', 'stroke-width': 3 }),
     s('path', { d: 'M-52 -70 H52 M-52 -44 H52', stroke: '#9FB0C2', 'stroke-width': 2 }),
@@ -55,7 +56,7 @@ export function mount(stage, tools, api) {
   // السحب: يمنع تداخل القطع الثلاث
   const others = (k) => ['fulcrum', 'load', 'effort'].filter((x) => x !== k).map((x) => st[x]);
   const place = (k, t) => {
-    t = clamp(t, 0.03, 0.97);
+    t = clamp(t, 0.03, st.len - 0.03);
     if (others(k).some((o) => Math.abs(o - t) < MIN_GAP)) return;
     st[k] = t; st.lift = 0; st.liftTarget = 0; update();
   };
@@ -85,6 +86,8 @@ export function mount(stage, tools, api) {
     // الدفع إلى الأسفل في النوع الأول، والسحب إلى الأعلى في الثاني والثالث
     const down = leverType(st) === 1;
     const fx = px(st.fulcrum);
+    barRect.setAttribute('width', st.len * (X1 - X0) + 40);
+    barLine.setAttribute('d', `M${X0} ${BAR_Y - 4} H${px(st.len)}`);
     lever.setAttribute('transform', `rotate(${st.lift} ${fx} ${BAR_Y + 14})`);
     fulcrum.setAttribute('transform', `translate(${fx} ${BAR_Y + 14})`);
     load.setAttribute('transform', `translate(${px(st.load)} ${BAR_Y - 14})`);
@@ -106,6 +109,7 @@ export function mount(stage, tools, api) {
     if (f == null) { api.say('القوة على المرتكز لا تحرك الساق. حركها بعيدا عنه.'); return; }
     st.liftTarget = st.load < st.fulcrum ? 7 : -7;
     anim.kick();
+    if (api.isTry()) { st.lens.add(st.len); if (st.lens.size === 3) api.goal('ruler-length'); }
     if (f < 0.5 * LOAD_W) { api.goal('less-force'); api.say('رفعتها بسهولة!'); }
     else api.say(f <= 1.2 ? 'رفعت، لكن بجهد.' : 'رفعت بجهد كبير! جرب تغيير موضع المرتكز.');
   });
@@ -135,8 +139,15 @@ export function mount(stage, tools, api) {
   };
   buildExamples();
 
-  const reset = () => { Object.assign(st, { fulcrum: 0.5, load: 0.15, effort: 0.85, lift: 0, liftTarget: 0, types: new Set() }); buildExamples(); update(); };
-  tools.append(liftBtn, read.el, exBox, resetButton(reset));
+  const reset = () => { Object.assign(st, { fulcrum: 0.5, load: 0.15, effort: 0.85, lift: 0, liftTarget: 0, types: new Set(), len: 1, lens: new Set() }); lenChips.set(1); buildExamples(); update(); };
+  // الاستقصاء في الكتاب: مساطر بأطوال مختلفة
+  const lenChips = chips({ label: 'طول المسطرة', value: 1, items: [{ value: 0.6, label: 'قصيرة' }, { value: 0.8, label: 'متوسطة' }, { value: 1, label: 'طويلة' }], onPick: (v) => {
+    st.len = v; st.lift = 0; st.liftTarget = 0;
+    for (const k of ['fulcrum', 'load', 'effort']) st[k] = Math.min(st[k], v - 0.03);
+    if (st.effort > st.fulcrum) st.effort = v - 0.03;
+    update(); api.say('اضغط «ارفع المقاومة» وقارن القوة اللازمة.');
+  } });
+  tools.append(lenChips, liftBtn, read.el, exBox, resetButton(reset));
   update();
   return { reset, onTry: update };
 }

@@ -11,6 +11,8 @@ export const MATERIALS = [
   { id: 'pottery', name: 'الفخار', object: 'جرة صغيرة', conductor: false },
   { id: 'glass', name: 'الزجاج', object: 'كأس', conductor: false },
   { id: 'wood', name: 'الخشب', object: 'قلم خشبي', conductor: false },
+  // الاستقصاء في الكتاب: ماء الحنفية يوصل الكهرباء (لذلك لا نلمس المفاتيح بأيد مبللة).
+  { id: 'water', name: 'ماء الحنفية', object: 'كأس ماء حنفية', conductor: true, weak: true },
 ];
 
 const byId = new Map(MATERIALS.map((m) => [m.id, m]));
@@ -18,4 +20,10 @@ export const material = (id) => byId.get(id) || null;
 
 export function circuitLit({ switchClosed, gap }) {
   return Boolean(switchClosed && material(gap)?.conductor);
+}
+
+// شدة إضاءة المصباح: صفر، أو خافتة مع ماء الحنفية، أو كاملة مع الفلزات.
+export function brightness(state) {
+  if (!circuitLit(state)) return 0;
+  return material(state.gap).weak ? 0.4 : 1;
 }

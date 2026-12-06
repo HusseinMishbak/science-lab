@@ -1,5 +1,5 @@
 import { s, h, svgRoot, chips, resetButton, animator } from '../../core/controls.js';
-import { MATERIALS, material, circuitLit } from './model.js';
+import { MATERIALS, material, circuitLit, brightness } from './model.js';
 
 const W = 800, H = 560;
 // مسار السلك: مستطيل يمر بالمصباح (أعلى) والبطارية (يسار) والمفتاح (أسفل) والفجوة (يمين)
@@ -18,6 +18,7 @@ const ART = {
   ceramic: () => s('g', {}, s('path', { d: 'M-30 -30 H30 L24 34 Q0 46 -24 34Z', fill: '#FBFBF7', stroke: '#9CA3A8', 'stroke-width': 3 }), s('path', { d: 'M30 -14 Q48 -10 44 8 Q40 22 26 18', fill: 'none', stroke: '#9CA3A8', 'stroke-width': 4 }), s('path', { d: 'M-24 -10 H24', stroke: '#287C69', 'stroke-width': 4 })),
   pottery: () => s('g', {}, s('path', { d: 'M-12 -48 H12 V-36 Q34 -20 30 10 Q26 46 0 48 Q-26 46 -30 10 Q-34 -20 -12 -36Z', fill: '#C8784A', stroke: '#8E4C26', 'stroke-width': 3 }), s('path', { d: 'M-26 0 H26', stroke: '#E3A27A', 'stroke-width': 3 })),
   glass: () => s('g', {}, s('path', { d: 'M-26 -46 H26 L18 46 H-18Z', fill: '#DFF2FA', 'fill-opacity': 0.7, stroke: '#7FB7CF', 'stroke-width': 3 }), s('path', { d: 'M-14 -34 L-10 30', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round' })),
+  water: () => s('g', {}, s('path', { d: 'M-30 -46 H30 L22 48 H-22Z', fill: '#EAF6FB', 'fill-opacity': 0.8, stroke: '#7FB7CF', 'stroke-width': 3 }), s('path', { d: 'M-27 -10 Q-14 -16 0 -10 Q14 -4 27 -10 L22 48 H-22Z', fill: '#5DADE2', 'fill-opacity': 0.75 }), s('path', { d: 'M-8 -50 V10 M8 -50 V10', stroke: '#C96A2B', 'stroke-width': 4 })),
   wood: () => s('g', {}, s('path', { d: 'M-8 -50 H8 V34 L0 52 L-8 34Z', fill: '#E3B26B', stroke: '#9A6A2E', 'stroke-width': 2.5 }), s('path', { d: 'M-8 34 L0 52 L8 34Z', fill: '#F3D9B0' }), s('path', { d: 'M-3 46 L0 52 L3 46Z', fill: '#333' })),
 };
 
@@ -89,8 +90,9 @@ export function mount(stage, tools, api) {
 
   function update() {
     const lit = circuitLit({ switchClosed: st.closed, gap: st.gap });
+    const b = brightness({ switchClosed: st.closed, gap: st.gap });
     arm.setAttribute('transform', st.closed ? '' : 'rotate(-32)');
-    glow.setAttribute('opacity', lit ? 1 : 0);
+    glow.setAttribute('opacity', b);
     glass.setAttribute('fill', lit ? '#FFF6CC' : '#FFFFFF');
     filament.setAttribute('stroke', lit ? '#FF9F1C' : '#8A6A3C');
     gapHolder.replaceChildren(st.gap ? ART[st.gap]() : s('g', {}));
@@ -107,6 +109,7 @@ export function mount(stage, tools, api) {
     } else verdict.setAttribute('opacity', 0);
     if (api.isTry()) {
       if (lit) api.goal('closed-circuit');
+      if (lit && st.gap === 'water') { api.goal('tap-water'); api.say('ماء الحنفية يوصل الكهرباء، فلا نلمس المفاتيح بأيد مبللة.'); }
       const kinds = new Set(st.tested.values());
       if (st.tested.size >= 6 && kinds.size === 2) api.goal('six-tested');
     }
