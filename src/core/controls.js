@@ -48,7 +48,7 @@ export function readout(label) {
   return { el, set: (t) => { val.textContent = t; } };
 }
 
-export const resetButton = (onClick) => h('button', { class: 'btn ghost', type: 'button', onclick: onClick }, '↺ أَعِدِ الضَّبْطَ');
+export const resetButton = (onClick) => h('button', { class: 'btn ghost', type: 'button', onclick: onClick }, '↺ أعد الضبط');
 
 // سحب عنصر SVG بالإصبع أو الفأرة. onMove يستقبل إحداثيات SVG.
 export function draggable(el, { onStart, onMove, onEnd } = {}) {

@@ -14,10 +14,10 @@ export function renderHome(root, isDone = () => false) {
     <header class="home-head">
       <div class="home-logo">${ICONS.flask}</div>
       <div>
-        <h1>مُخْتَبَرُ عُلُومٍ</h1>
-        <p>تَجَارِبُ الْعُلُومِ لِلصَّفِّ السَّادِسِ الِابْتِدَائِيِّ</p>
+        <h1>مختبر علوم</h1>
+        <p>تجارب العلوم للصف السادس الابتدائي</p>
       </div>
-      <div class="home-stars" aria-label="النُّجُومُ">★ <b>${ar(done)}</b> مِنْ ${ar(LABS.length)}</div>
+      <div class="home-stars" aria-label="النجوم">★ <b>${ar(done)}</b> من ${ar(LABS.length)}</div>
     </header>
     <main class="home-main">
       ${chapters.map((c) => `
@@ -27,8 +27,8 @@ export function renderHome(root, isDone = () => false) {
             ${c.labs.map((l) => `
               <a class="card${isDone(l.id) ? ' done' : ''}" href="${l.path}">
                 <span class="card-icon">${ICONS[l.icon]}</span>
-                <span class="card-text"><b>${l.title}</b><small>دَرْسُ: ${l.lesson}</small></span>
-                <span class="card-star" aria-label="${isDone(l.id) ? 'أُنْجِزَتْ' : 'لَمْ تُنْجَزْ'}">${isDone(l.id) ? '★' : '☆'}</span>
+                <span class="card-text"><b>${l.title}</b><small>درس: ${l.lesson}</small></span>
+                <span class="card-star" aria-label="${isDone(l.id) ? 'أنجزت' : 'لم تنجز'}">${isDone(l.id) ? '★' : '☆'}</span>
               </a>`).join('')}
           </div>
         </section>`).join('')}

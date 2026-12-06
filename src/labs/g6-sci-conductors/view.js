@@ -2,7 +2,7 @@ import { s, h, svgRoot, chips, resetButton, animator } from '../../core/controls
 import { MATERIALS, material, circuitLit } from './model.js';
 
 const W = 800, H = 560;
-// مسار السلك: مستطيل يمرّ بالمصباح (أعلى) والبطارية (يسار) والمفتاح (أسفل) والفجوة (يمين)
+// مسار السلك: مستطيل يمر بالمصباح (أعلى) والبطارية (يسار) والمفتاح (أسفل) والفجوة (يمين)
 const L = 130, R = 670, T = 140, B = 440;
 const GAP_T = 245, GAP_B = 335;
 
@@ -36,25 +36,25 @@ export function mount(stage, tools, api) {
   const glass = s('circle', { cx: 400, cy: T - 46, r: 38, fill: '#FFFFFF', 'fill-opacity': 0.75, stroke: '#9AA4AF', 'stroke-width': 3 });
   const filament = s('path', { d: `M386 ${T - 18} L392 ${T - 52} L398 ${T - 40} L404 ${T - 52} L410 ${T - 40} L414 ${T - 18}`, fill: 'none', stroke: '#8A6A3C', 'stroke-width': 3 });
   const bulb = s('g', {}, glow, glass, filament, s('rect', { x: 382, y: T - 12, width: 36, height: 22, rx: 4, fill: '#9AA4AF', stroke: '#6E7C8A', 'stroke-width': 2 }),
-    s('text', { x: 400, y: T + 44, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#18314B' }, 'الْمِصْبَاحُ'));
+    s('text', { x: 400, y: T + 44, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#18314B' }, 'المصباح'));
 
   const battery = s('g', { transform: `translate(${L} ${(T + B) / 2})` },
     s('rect', { x: -34, y: -70, width: 68, height: 140, rx: 12, fill: 'url(#bat)', stroke: '#18314B', 'stroke-width': 3 }),
     s('rect', { x: -14, y: -82, width: 28, height: 14, rx: 3, fill: '#9AA4AF' }),
     s('rect', { x: -34, y: -70, width: 68, height: 40, rx: 12, fill: '#F2A65A' }),
     s('text', { y: -42, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: '#18314B' }, '+'),
-    s('text', { x: 52, y: 10, 'text-anchor': 'end', 'font-size': 22, 'font-weight': 700, fill: '#18314B' }, 'الْبَطَّارِيَّةُ'));
+    s('text', { x: 52, y: 10, 'text-anchor': 'end', 'font-size': 22, 'font-weight': 700, fill: '#18314B' }, 'البطارية'));
 
   const arm = s('line', { x1: 0, y1: 0, x2: 96, y2: 0, stroke: '#4A5D70', 'stroke-width': 10, 'stroke-linecap': 'round' });
   const sw = s('g', { transform: `translate(${400 - 48} ${B})`, style: 'cursor:pointer' },
     s('rect', { x: -30, y: -50, width: 156, height: 90, fill: 'transparent' }),
     s('rect', { x: -16, y: -8, width: 128, height: 24, rx: 8, fill: '#F4EBDD' }),
     s('circle', { r: 10, fill: '#18314B' }), s('circle', { cx: 96, r: 10, fill: '#18314B' }), arm,
-    s('text', { x: 48, y: 54, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#18314B' }, 'الْمِفْتَاحُ'));
+    s('text', { x: 48, y: 54, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#18314B' }, 'المفتاح'));
 
   const clip = (y, flip) => s('path', { d: `M${R - 16} ${y} h32 l-6 ${flip ? -14 : 14} h-20Z`, fill: '#C0392B', stroke: '#7B241C', 'stroke-width': 2 });
   const gapHolder = s('g', { transform: `translate(${R} ${(GAP_T + GAP_B) / 2})` });
-  const gapLabel = s('text', { x: R - 70, y: (GAP_T + GAP_B) / 2 + 8, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#18314B' }, 'الْفَجْوَةُ');
+  const gapLabel = s('text', { x: R - 70, y: (GAP_T + GAP_B) / 2 + 8, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#18314B' }, 'الفجوة');
   const verdict = s('g', { opacity: 0 }, s('rect', { x: 250, y: 470, width: 300, height: 44, rx: 22 }), s('text', { x: 400, y: 500, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#fff' }));
 
   const electrons = s('g', {});
@@ -82,10 +82,10 @@ export function mount(stage, tools, api) {
 
   const tableC = h('ul', { class: 'goals', style: 'margin:0' });
   const tableI = h('ul', { class: 'goals', style: 'margin:0' });
-  const table = h('div', { class: 'ctl' }, h('span', { class: 'ctl-label' }, 'جَدْوَلُ النَّتَائِجِ'),
+  const table = h('div', { class: 'ctl' }, h('span', { class: 'ctl-label' }, 'جدول النتائج'),
     h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:10px' },
-      h('div', { class: 'readout', style: 'flex-direction:column;align-items:stretch;gap:6px' }, h('b', {}, 'مَوَادُّ مُوَصِّلَةٌ'), tableC),
-      h('div', { class: 'readout', style: 'flex-direction:column;align-items:stretch;gap:6px' }, h('b', {}, 'مَوَادُّ عَازِلَةٌ'), tableI)));
+      h('div', { class: 'readout', style: 'flex-direction:column;align-items:stretch;gap:6px' }, h('b', {}, 'مواد موصلة'), tableC),
+      h('div', { class: 'readout', style: 'flex-direction:column;align-items:stretch;gap:6px' }, h('b', {}, 'مواد عازلة'), tableI)));
 
   function update() {
     const lit = circuitLit({ switchClosed: st.closed, gap: st.gap });
@@ -94,12 +94,12 @@ export function mount(stage, tools, api) {
     glass.setAttribute('fill', lit ? '#FFF6CC' : '#FFFFFF');
     filament.setAttribute('stroke', lit ? '#FF9F1C' : '#8A6A3C');
     gapHolder.replaceChildren(st.gap ? ART[st.gap]() : s('g', {}));
-    gapLabel.textContent = st.gap ? material(st.gap).object : 'الْفَجْوَةُ';
+    gapLabel.textContent = st.gap ? material(st.gap).object : 'الفجوة';
     const m = material(st.gap);
     if (m && st.closed) {
       verdict.setAttribute('opacity', 1);
       verdict.firstChild.setAttribute('fill', m.conductor ? '#287C69' : '#4A5D70');
-      verdict.lastChild.textContent = m.conductor ? `${m.name} مَادَّةٌ مُوَصِّلَةٌ` : `${m.name} مَادَّةٌ عَازِلَةٌ`;
+      verdict.lastChild.textContent = m.conductor ? `${m.name} مادة موصلة` : `${m.name} مادة عازلة`;
       if (!st.tested.has(m.id)) {
         st.tested.set(m.id, m.conductor);
         (m.conductor ? tableC : tableI).append(h('li', { class: 'ok' }, m.name));
@@ -117,12 +117,12 @@ export function mount(stage, tools, api) {
   sw.addEventListener('click', () => {
     const before = circuitLit({ switchClosed: st.closed, gap: st.gap });
     st.closed = !st.closed;
-    if (before && !st.closed && api.isTry()) { api.goal('switch-off'); api.say('فُتِحَتِ الدَّارَةُ فَانْطَفَأَ الْمِصْبَاحُ.'); }
+    if (before && !st.closed && api.isTry()) { api.goal('switch-off'); api.say('فتحت الدارة فانطفأ المصباح.'); }
     update();
   });
 
-  const picker = chips({ label: 'اِخْتَرْ جِسْمًا تَضَعُهُ فِي الْفَجْوَةِ', value: null, items: MATERIALS.map((m) => ({ value: m.id, label: m.object })), onPick: (id) => { st.gap = id; update(); } });
-  const swBtn = h('button', { class: 'btn ghost', type: 'button', onclick: () => sw.dispatchEvent(new Event('click')) }, 'أَغْلِقْ / اِفْتَحِ الْمِفْتَاحَ');
+  const picker = chips({ label: 'اختر جسما تضعه في الفجوة', value: null, items: MATERIALS.map((m) => ({ value: m.id, label: m.object })), onPick: (id) => { st.gap = id; update(); } });
+  const swBtn = h('button', { class: 'btn ghost', type: 'button', onclick: () => sw.dispatchEvent(new Event('click')) }, 'أغلق / افتح المفتاح');
   const reset = () => { st.closed = false; st.gap = null; st.tested = new Map(); tableC.replaceChildren(); tableI.replaceChildren(); picker.set(null); update(); };
   tools.append(picker, swBtn, table, resetButton(reset));
   update();

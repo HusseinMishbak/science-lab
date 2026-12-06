@@ -59,7 +59,7 @@ export function mount(stage, tools, api) {
   const lowHook = s('path', { fill: 'none', stroke: '#6E7C8A', 'stroke-width': 4, 'stroke-linecap': 'round' });
   const sBag = s('g', {});
   const warn = s('g', { opacity: 0 }, s('rect', { x: SX - 330, y: 24, width: 300, height: 48, rx: 12, fill: '#B5462E' }),
-    s('text', { x: SX - 180, y: 56, 'text-anchor': 'middle', fill: '#fff', 'font-size': 22, 'font-weight': 700 }, 'تَجَاوَزْتَ حَدَّ الْمِيزَانِ!'));
+    s('text', { x: SX - 180, y: 56, 'text-anchor': 'middle', fill: '#fff', 'font-size': 22, 'font-weight': 700 }, 'تجاوزت حد الميزان!'));
   const spring = s('g', {},
     s('path', { d: `M${SX} 52 v18 M${SX - 8} 70 h16`, stroke: '#6E7C8A', 'stroke-width': 4, fill: 'none' }),
     s('rect', { x: SX - 30, y: 76, width: 90, height: MARK0 + 10 * STEP + 16 - 76, rx: 12, fill: 'url(#glass)', stroke: '#18314B', 'stroke-width': 2.5 }),
@@ -80,7 +80,7 @@ export function mount(stage, tools, api) {
   const rightIn = s('g', { transform: 'translate(0 120)' });
   const leftPan = pan(leftIn), rightPan = pan(rightIn);
   const level = s('g', { opacity: 0 }, s('rect', { x: BX - 150, y: 530, width: 300, height: 48, rx: 24, fill: '#287C69' }),
-    s('text', { x: BX, y: 562, 'text-anchor': 'middle', fill: '#fff', 'font-size': 22, 'font-weight': 700 }, 'الْكِفَّتَانِ مُتَوَازِنَتَانِ'));
+    s('text', { x: BX, y: 562, 'text-anchor': 'middle', fill: '#fff', 'font-size': 22, 'font-weight': 700 }, 'الكفتان متوازنتان'));
   const balance = s('g', {},
     s('path', { d: `M${BX - 70} 515 h140 l-20 -18 h-100Z`, fill: '#4A3828' }),
     s('rect', { x: BX - 7, y: BY, width: 14, height: 250, fill: '#5A4632' }),
@@ -108,12 +108,12 @@ export function mount(stage, tools, api) {
   function placeTo(p) {
     st.place = p;
     for (const [k, g] of Object.entries(layers)) g.setAttribute('opacity', k === p ? 1 : 0);
-    st.v += 2.5; // هزّة خفيفة عند الانتقال
+    st.v += 2.5; // هزة خفيفة عند الانتقال
     update();
   }
 
-  const read = readout('قِرَاءَةُ الْمِيزَانِ النَّابِضِيِّ');
-  const mread = readout('الْمِيزَانُ ذُو الْكِفَّتَيْنِ');
+  const read = readout('قراءة الميزان النابضي');
+  const mread = readout('الميزان ذو الكفتين');
 
   function update() {
     const r = springStretch(st.mass, st.place);
@@ -122,9 +122,9 @@ export function mount(stage, tools, api) {
     drawWeights();
     warn.setAttribute('opacity', r.overloaded ? 1 : 0);
     coil.setAttribute('stroke', r.overloaded ? '#B5462E' : '#287C69');
-    read.set(r.overloaded ? 'خَارِجَ حَدِّ الْمِيزَانِ' : `${ar(Math.round(r.marks * 10) / 10)} تَدْرِيجَاتٍ`);
+    read.set(r.overloaded ? 'خارج حد الميزان' : `${ar(Math.round(r.marks * 10) / 10)} تدريجات`);
     const tilt = panBalanceTilt(st.mass, total());
-    mread.set(tilt === 0 ? `مُتَوَازِنٌ: الْكُتْلَةُ ${ar(st.mass)} كغم` : tilt > 0 ? 'الْكِيسُ أَثْقَلُ' : 'الْأَثْقَالُ أَثْقَلُ');
+    mread.set(tilt === 0 ? `متوازن: الكتلة ${ar(st.mass)} كغم` : tilt > 0 ? 'الكيس أثقل' : 'الأثقال أثقل');
     level.setAttribute('opacity', tilt === 0 ? 1 : 0);
 
     if (api.isTry()) {
@@ -136,7 +136,7 @@ export function mount(stage, tools, api) {
     anim.kick();
   }
 
-  // حركة النابض (تذبذب مُخمَّد) وميل العاتق
+  // حركة النابض (تذبذب مخمد) وميل العاتق
   const anim = animator((dt) => {
     const r = springStretch(st.mass, st.place);
     const target = (r.overloaded ? 10.8 : r.marks) * STEP;
@@ -173,11 +173,11 @@ export function mount(stage, tools, api) {
   }
 
   // أدوات اللوحة
-  const placeChips = chips({ label: 'الْمَكَانُ', value: st.place, items: Object.entries(PLACES).map(([value, p]) => ({ value, label: p.name })), onPick: placeTo });
-  const massChips = chips({ label: 'كِيسُ الرَّمْلِ', value: st.mass, items: BAG_MASSES.map((m) => ({ value: m, label: `${ar(m)} كغم` })), onPick: (m) => { st.mass = m; st.v += 3; update(); } });
+  const placeChips = chips({ label: 'المكان', value: st.place, items: Object.entries(PLACES).map(([value, p]) => ({ value, label: p.name })), onPick: placeTo });
+  const massChips = chips({ label: 'كيس الرمل', value: st.mass, items: BAG_MASSES.map((m) => ({ value: m, label: `${ar(m)} كغم` })), onPick: (m) => { st.mass = m; st.v += 3; update(); } });
   const addW = (kg) => h('button', { class: 'chip', type: 'button', onclick: () => { if (total() + kg <= 20 && st.weights.length < 8) { st.weights.push(kg); update(); } } }, `+ ${ar(kg)} كغم`);
-  const weightsBox = h('div', { class: 'ctl' }, h('span', { class: 'ctl-label' }, 'أَثْقَالُ الْكِفَّةِ الْأُخْرَى'),
-    h('div', { class: 'chips' }, addW(1), addW(2), addW(5), h('button', { class: 'chip', type: 'button', onclick: () => { st.weights = []; update(); } }, 'أَفْرِغِ الْكِفَّةَ')));
+  const weightsBox = h('div', { class: 'ctl' }, h('span', { class: 'ctl-label' }, 'أثقال الكفة الأخرى'),
+    h('div', { class: 'chips' }, addW(1), addW(2), addW(5), h('button', { class: 'chip', type: 'button', onclick: () => { st.weights = []; update(); } }, 'أفرغ الكفة')));
   const reset = () => { st.place = 'valley'; st.mass = 6; st.weights = []; st.seen = {}; st.balancedAt = new Set(); placeChips.set('valley'); massChips.set(6); placeTo('valley'); };
   tools.append(placeChips, massChips, read.el, weightsBox, mread.el, resetButton(reset));
 

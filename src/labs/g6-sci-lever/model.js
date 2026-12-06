@@ -14,8 +14,8 @@ export function leverType({ fulcrum, load, effort }) {
 }
 
 export const EXAMPLES = [
-  { name: 'لُعْبَةُ التَّوَازُنِ', type: 1 },
-  { name: 'الْمِيزَانُ ذُو الْكِفَّتَيْنِ', type: 1 },
-  { name: 'عَرَبَةُ الْحِمْلِ ذَاتُ الْعَجَلَةِ الْوَاحِدَةِ', type: 2 },
-  { name: 'كَابِسَةُ الْوَرَقِ', type: 3 },
+  { name: 'لعبة التوازن', type: 1 },
+  { name: 'الميزان ذو الكفتين', type: 1 },
+  { name: 'عربة الحمل ذات العجلة الواحدة', type: 2 },
+  { name: 'كابسة الورق', type: 3 },
 ];

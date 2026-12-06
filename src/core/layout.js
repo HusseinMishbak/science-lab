@@ -1,4 +1,4 @@
-// أفقي إذا كان العرض ≥ الارتفاع. يبلّغ عند تدوير الهاتف دون إعادة ضبط التجربة.
+// أفقي إذا كان العرض ≥ الارتفاع. يبلغ عند تدوير الهاتف دون إعادة ضبط التجربة.
 export function watchLayout(mql, onChange) {
   const handler = (e) => onChange(e.matches);
   mql.addEventListener('change', handler);

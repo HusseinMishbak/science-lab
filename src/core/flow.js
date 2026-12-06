@@ -1,4 +1,4 @@
-// مراحل التجربة: توقّع ← جرّب ← استنتج ← أُنجزت. منطق خالص بلا DOM.
+// مراحل التجربة: توقع ← جرب ← استنتج ← أنجزت. منطق خالص بلا DOM.
 export function createFlow(content, { onDone = () => {}, starred = false } = {}) {
   const goalIds = new Set(content.goals.map((g) => g.id));
   const f = {

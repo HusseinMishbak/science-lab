@@ -1,4 +1,4 @@
-// تقدّم الطالب في تطبيق الويب: { labId: تاريخ الإنجاز }.
+// تقدم الطالب في تطبيق الويب: { labId: تاريخ الإنجاز }.
 const KEY = 'science-lab:v1';
 
 export function createStore(storage) {

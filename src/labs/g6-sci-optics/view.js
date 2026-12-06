@@ -84,31 +84,31 @@ export function mount(stage, tools, api) {
   const imgOnPaper = s('g', { filter: 'url(#blur)' });
   const lens = s('g', {}, s('path', { d: 'M0 -120 Q36 0 0 120 Q-36 0 0 -120Z', fill: '#BFE6F5', 'fill-opacity': 0.8, stroke: '#3C8DB5', 'stroke-width': 4 }),
     s('rect', { x: -8, y: 120, width: 16, height: BENCH - AXIS - 120, fill: '#6E7C8A' }), s('rect', { x: -50, y: -130, width: 100, height: 320, fill: 'transparent' }),
-    s('text', { y: -136, 'text-anchor': 'middle', 'font-size': 20, fill: '#fff', 'font-weight': 600 }, 'الْعَدَسَةُ'));
+    s('text', { y: -136, 'text-anchor': 'middle', 'font-size': 20, fill: '#fff', 'font-weight': 600 }, 'العدسة'));
   const paper = s('g', {}, s('rect', { x: -8, y: -170, width: 16, height: 340, rx: 4, fill: '#FFFFFF', stroke: '#C9C2B0', 'stroke-width': 2 }),
     s('rect', { x: -6, y: 170, width: 12, height: BENCH - AXIS - 170, fill: '#6E7C8A' }), imgOnPaper, s('rect', { x: -50, y: -180, width: 100, height: 400, fill: 'transparent' }),
-    s('text', { y: BENCH - AXIS + 50, 'text-anchor': 'middle', 'font-size': 20, fill: '#fff', 'font-weight': 600 }, 'الْوَرَقَةُ'));
+    s('text', { y: BENCH - AXIS + 50, 'text-anchor': 'middle', 'font-size': 20, fill: '#fff', 'font-weight': 600 }, 'الورقة'));
   const status = s('text', { x: 400, y: 44, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: '#fff' });
   imageScene.append(
     s('rect', { x: 30, y: BENCH, width: 740, height: 14, rx: 7, fill: '#5A6B7D' }),
     s('line', { x1: 30, y1: AXIS, x2: 770, y2: AXIS, stroke: '#ffffff', 'stroke-opacity': 0.15, 'stroke-width': 2, 'stroke-dasharray': '8 10' }),
     s('circle', { cx: 58, cy: AXIS, r: 70, fill: 'url(#lampg)' }), s('rect', { x: 40, y: AXIS - 40, width: 36, height: 80, rx: 10, fill: '#FFE08A' }),
     s('g', { transform: `translate(${OBJ_X} ${AXIS})` }, s('rect', { x: -10, y: -110, width: 20, height: 220, rx: 4, fill: '#2C3E50' }), s('rect', { x: -6, y: 110, width: 12, height: BENCH - AXIS - 110, fill: '#6E7C8A' }), arrowShape(80, '#FFB020')),
-    s('text', { x: OBJ_X, y: BENCH + 50, 'text-anchor': 'middle', 'font-size': 20, fill: '#fff', 'font-weight': 600 }, 'الْحَاجِزُ وَالشَّقُّ'),
+    s('text', { x: OBJ_X, y: BENCH + 50, 'text-anchor': 'middle', 'font-size': 20, fill: '#fff', 'font-weight': 600 }, 'الحاجز والشق'),
     lens, paper, status);
 
   draggable(lens, { onMove: (p) => { st.lensX = clamp(p.x, OBJ_X + 50, 520); if (st.paperX < st.lensX + 60) st.paperX = st.lensX + 60; drawImage(); } });
   draggable(paper, { onMove: (p) => { st.paperX = clamp(p.x, st.lensX + 60, 770); drawImage(); } });
 
-  const read = readout('صِفَاتُ الصُّورَةِ');
+  const read = readout('صفات الصورة');
   function drawImage() {
     lens.setAttribute('transform', `translate(${st.lensX} ${AXIS})`);
     paper.setAttribute('transform', `translate(${st.paperX} ${AXIS})`);
     const r = convexLensImage((st.lensX - OBJ_X) / F);
     imgOnPaper.replaceChildren();
     if (!r.onPaper) {
-      status.textContent = 'لَا تَتَكَوَّنُ صُورَةٌ عَلَى الْوَرَقَةِ';
-      read.set('قَرِّبِ الْعَدَسَةَ مِنَ الْوَرَقَةِ');
+      status.textContent = 'لا تتكون صورة على الورقة';
+      read.set('قرب العدسة من الورقة');
       svg.querySelector('#blur feGaussianBlur').setAttribute('stdDeviation', 0);
       return;
     }
@@ -119,9 +119,9 @@ export function mount(stage, tools, api) {
     imgOnPaper.append(g);
     svg.querySelector('#blur feGaussianBlur').setAttribute('stdDeviation', (1 - sharp) * 9);
     const clear = sharp > 0.85;
-    const words = `${r.enlarged ? 'مُكَبَّرَةٌ' : 'مُصَغَّرَةٌ'}، مَقْلُوبَةٌ`;
-    status.textContent = clear ? `صُورَةٌ وَاضِحَةٌ: ${words}` : 'حَرِّكِ الْوَرَقَةَ حَتَّى تَتَّضِحَ الصُّورَةُ';
-    read.set(clear ? words : 'غَيْرُ وَاضِحَةٍ');
+    const words = `${r.enlarged ? 'مكبرة' : 'مصغرة'}، مقلوبة`;
+    status.textContent = clear ? `صورة واضحة: ${words}` : 'حرك الورقة حتى تتضح الصورة';
+    read.set(clear ? words : 'غير واضحة');
     if (clear && api.isTry()) {
       api.goal('sharp-image');
       st.sizes.add(r.enlarged ? 'big' : 'small');
@@ -129,15 +129,15 @@ export function mount(stage, tools, api) {
     }
   }
 
-  const devChips = chips({ label: 'الْأَدَاةُ', value: st.device, items: DEVICES.map((d) => ({ value: d.id, label: d.name })), onPick: (id) => { st.device = id; drawRays(); } });
-  const tabs = chips({ label: '', value: 'rays', items: [{ value: 'rays', label: 'الْأَشِعَّةُ' }, { value: 'image', label: 'الصُّورَةُ' }], onPick: (t) => setTab(t) });
+  const devChips = chips({ label: 'الأداة', value: st.device, items: DEVICES.map((d) => ({ value: d.id, label: d.name })), onPick: (id) => { st.device = id; drawRays(); } });
+  const tabs = chips({ label: '', value: 'rays', items: [{ value: 'rays', label: 'الأشعة' }, { value: 'image', label: 'الصورة' }], onPick: (t) => setTab(t) });
   function setTab(t) {
     st.tab = t;
     raysScene.style.display = t === 'rays' ? '' : 'none';
     imageScene.style.display = t === 'image' ? '' : 'none';
     devChips.style.display = t === 'rays' ? '' : 'none';
     read.el.style.display = t === 'image' ? '' : 'none';
-    if (t === 'rays') drawRays(); else { drawImage(); api.say('اِسْحَبِ الْعَدَسَةَ وَالْوَرَقَةَ عَلَى الْمِنْضَدَةِ.'); }
+    if (t === 'rays') drawRays(); else { drawImage(); api.say('اسحب العدسة والورقة على المنضدة.'); }
   }
   const reset = () => { Object.assign(st, { device: 'convex-lens', seen: new Set(), lensX: 300, paperX: 560, sizes: new Set() }); devChips.set('convex-lens'); tabs.set('rays'); setTab('rays'); };
   tools.append(tabs, devChips, read.el, resetButton(reset));
