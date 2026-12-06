@@ -19,6 +19,7 @@ export const LABS = [
   lab('g6-sci-nerves', 3, C3, 'الجهاز العصبي', 'الدماغ والأعصاب', 'brain'),
   lab('g6-sci-skeleton', 3, C3, 'الجهاز الهيكلي', 'الجمجمة والعظام', 'bone'),
   lab('g6-sci-muscles', 3, C3, 'الجهاز العضلي', 'كيف تعمل العضلة', 'muscle'),
+  lab('g6-sci-sound', 4, C4, 'أعضاء الحس', 'كيف نسمع الأصوات', 'sound'),
   lab('g6-sci-atom', 5, C5, 'الذرة', 'ابن ذرة', 'atom'),
   lab('g6-sci-molecule', 5, C5, 'العناصر والمركبات', 'ركب جزيئا', 'molecule'),
   lab('g6-sci-reaction', 6, C6, 'مفهوم التفاعل الكيميائي', 'مختبر التفاعل الكيميائي', 'flask'),
