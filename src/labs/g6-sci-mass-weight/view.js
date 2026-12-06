@@ -51,7 +51,7 @@ export function mount(stage, tools, api) {
   for (let i = 0; i <= 10; i++) {
     const y = MARK0 + i * STEP;
     marks.append(s('line', { x1: SX + 12, x2: SX + (i % 5 ? 22 : 28), y1: y, y2: y, stroke: '#18314B', 'stroke-width': 2 }));
-    if (i % 2 === 0) marks.append(s('text', { x: SX + 32, y: y + 7, 'font-size': 20, fill: '#18314B', 'font-weight': 600 }, ar(i)));
+    if (i % 2 === 0) marks.append(s('text', { x: SX + 32, y: y + 7, 'text-anchor': 'end', 'font-size': 20, fill: '#18314B', 'font-weight': 600 }, ar(i)));
   }
   const coil = s('path', { fill: 'none', stroke: '#287C69', 'stroke-width': 3.5, 'stroke-linejoin': 'round' });
   const pointer = s('path', { d: 'M0 0 L12 -5 L12 5Z', fill: '#E0712C' });

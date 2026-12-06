@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18314B">
+  <title>توازن العتلة — مختبر علوم</title>
+  <link rel="stylesheet" href="../../src/core/tokens.css">
+  <link rel="stylesheet" href="../../src/core/frame.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { createLab } from '../../src/core/frame.js';
+    import content from '../../src/labs/g6-sci-lever/content.js';
+    import { mount } from '../../src/labs/g6-sci-lever/view.js';
+    createLab({ root: document.getElementById('app'), content, mount });
+  </script>
+</body>
+</html>

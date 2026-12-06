@@ -47,7 +47,7 @@ export function createLab({ root, content, mount, homeHref = '../../' }) {
   }
 
   const view = mount(stage, tools, api) || {};
-  stage.append(toast);
+  root.firstChild.append(toast);
   const layout = watchLayout(landscapeQuery(), (l) => view.relayout?.(l));
 
   const options = (q, onPick) => h('div', { class: 'options' }, q.options.map((o, i) => {
