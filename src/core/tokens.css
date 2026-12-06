@@ -1,0 +1,36 @@
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 400; font-display: swap; src: url('../../assets/fonts/noto-sans-arabic-arabic-400.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 600; font-display: swap; src: url('../../assets/fonts/noto-sans-arabic-arabic-600.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 700; font-display: swap; src: url('../../assets/fonts/noto-sans-arabic-arabic-700.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 400; font-display: swap; src: url('../../assets/fonts/noto-sans-arabic-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 600; font-display: swap; src: url('../../assets/fonts/noto-sans-arabic-latin-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 700; font-display: swap; src: url('../../assets/fonts/noto-sans-arabic-latin-700.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+
+:root {
+  --navy: #18314B;
+  --navy-2: #24476B;
+  --emerald: #287C69;
+  --emerald-soft: #E3F2EC;
+  --apricot: #F2A65A;
+  --apricot-soft: #FCE9D4;
+  --ivory: #FFF9EF;
+  --paper: #FFFFFF;
+  --ink: #18314B;
+  --ink-soft: #4A5D70;
+  --line: #E6DCCB;
+  --danger: #B5462E;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 6px 18px rgba(24, 49, 75, 0.10), 0 1px 3px rgba(24, 49, 75, 0.08);
+  --font: 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }

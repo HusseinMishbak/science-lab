@@ -1,0 +1,11 @@
+{
+  "name": "science-lab",
+  "private": true,
+  "type": "module",
+  "description": "مختبر علوم — محاكاة علوم الصف السادس الابتدائي",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "serve": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}
