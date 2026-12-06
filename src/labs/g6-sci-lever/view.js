@@ -112,7 +112,10 @@ export function mount(stage, tools, api) {
 
   // تصنيف الأمثلة
   const solved = new Set();
-  const exBox = h('div', { class: 'ctl' }, h('span', { class: 'ctl-label' }, 'صَنِّفْ: مِنْ أَيِّ نَوْعٍ هٰذِهِ الْعَتَلَةُ؟'));
+  const exBox = h('div', { class: 'ctl' });
+  const buildExamples = () => {
+  solved.clear();
+  exBox.replaceChildren(h('span', { class: 'ctl-label' }, 'صَنِّفْ: مِنْ أَيِّ نَوْعٍ هٰذِهِ الْعَتَلَةُ؟'));
   EXAMPLES.forEach((ex, i) => {
     const row = h('div', { class: 'chips', style: 'align-items:center' }, h('span', { style: 'flex:1 1 100%;font-size:15px;font-weight:600' }, ex.name));
     [1, 2, 3].forEach((t) => {
@@ -129,9 +132,11 @@ export function mount(stage, tools, api) {
     });
     exBox.append(row);
   });
+  };
+  buildExamples();
 
-  const reset = () => { Object.assign(st, { fulcrum: 0.5, load: 0.15, effort: 0.85, lift: 0, liftTarget: 0, types: new Set() }); update(); };
+  const reset = () => { Object.assign(st, { fulcrum: 0.5, load: 0.15, effort: 0.85, lift: 0, liftTarget: 0, types: new Set() }); buildExamples(); update(); };
   tools.append(liftBtn, read.el, exBox, resetButton(reset));
   update();
-  return { reset };
+  return { reset, onTry: update };
 }

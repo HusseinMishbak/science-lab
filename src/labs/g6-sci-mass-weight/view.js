@@ -184,5 +184,5 @@ export function mount(stage, tools, api) {
   placeTo('valley');
   st.y = springStretch(st.mass, st.place).marks * STEP; st.v = 0;
   drawSpring(false);
-  return { reset, relayout: () => anim.kick() };
+  return { reset, onTry: update, relayout: () => anim.kick() };
 }

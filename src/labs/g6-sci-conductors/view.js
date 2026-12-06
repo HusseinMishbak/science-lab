@@ -126,5 +126,5 @@ export function mount(stage, tools, api) {
   const reset = () => { st.closed = false; st.gap = null; st.tested = new Map(); tableC.replaceChildren(); tableI.replaceChildren(); picker.set(null); update(); };
   tools.append(picker, swBtn, table, resetButton(reset));
   update();
-  return { reset };
+  return { reset, onTry: update };
 }

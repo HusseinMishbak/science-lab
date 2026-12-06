@@ -142,5 +142,5 @@ export function mount(stage, tools, api) {
   const reset = () => { Object.assign(st, { device: 'convex-lens', seen: new Set(), lensX: 300, paperX: 560, sizes: new Set() }); devChips.set('convex-lens'); tabs.set('rays'); setTab('rays'); };
   tools.append(tabs, devChips, read.el, resetButton(reset));
   setTab('rays');
-  return { reset };
+  return { reset, onTry: () => (st.tab === 'rays' ? drawRays() : drawImage()) };
 }

@@ -69,7 +69,7 @@ export function createLab({ root, content, mount, homeHref = '../../' }) {
       panel.replaceChildren(h('div', { class: 'card-box' },
         h('h3', {}, 'قَبْلَ أَنْ تُجَرِّبَ… مَا تَوَقُّعُكَ؟'),
         h('p', { class: 'ask' }, content.predict.ask),
-        options(content.predict, (i) => { flow.choosePredict(i); render(); say('هَيَّا نُجَرِّبْ لِنَعْرِفَ!'); })));
+        options(content.predict, (i) => { flow.choosePredict(i); render(); view.onTry?.(); say('هَيَّا نُجَرِّبْ لِنَعْرِفَ!'); })));
     } else if (flow.stage === 'try') {
       const go = h('button', { class: 'btn' + (flow.allGoals() ? ' ready' : ''), type: 'button', disabled: !flow.allGoals() }, 'اِسْتَنْتِجْ ←');
       go.addEventListener('click', () => { if (flow.toConclude()) render(); });
