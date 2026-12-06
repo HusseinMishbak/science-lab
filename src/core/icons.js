@@ -1,5 +1,6 @@
 // أيقونات مسطحة بسيطة لبطاقات التجارب. SVG داخلي بلا ملفات خارجية.
 export const ICONS = {
+  atom: `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="#18314B" stroke-width="3"/><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="#287C69" stroke-width="3" transform="rotate(60 32 32)"/><circle cx="32" cy="32" r="6" fill="#E2453C"/><circle cx="58" cy="32" r="4" fill="#3C7BE2"/></svg>`,
   equation: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="14" cy="32" r="8" fill="#F2A65A"/><circle cx="30" cy="32" r="6" fill="#287C69"/><path d="M38 32h12m-5-5 5 5-5 5" stroke="#18314B" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="56" cy="32" r="5" fill="#18314B"/></svg>`,
   quake: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 34h10l4-10 6 20 6-28 6 30 5-18 4 6h15" fill="none" stroke="#B5462E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="6" y="48" width="52" height="8" rx="3" fill="#18314B"/></svg>`,
   plates: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40h22l4-12 4 12h22v14H6z" fill="#B98A55"/><path d="M28 40l4-12 4 12" fill="#8BC48A"/><path d="M10 22l12 4M54 22l-12 4" stroke="#18314B" stroke-width="3" stroke-linecap="round"/><path d="M20 22l3 4-4 2M44 22l-3 4 4 2" stroke="#18314B" stroke-width="3" fill="none"/></svg>`,
