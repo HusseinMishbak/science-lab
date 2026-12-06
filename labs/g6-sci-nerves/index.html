@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18314B">
+  <title>الدماغ والأعصاب — مختبر علوم</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/icons/icon-192.png">
+  <link rel="stylesheet" href="../../src/core/tokens.css">
+  <link rel="stylesheet" href="../../src/core/frame.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { createLab } from '../../src/core/frame.js';
+    import content from '../../src/labs/g6-sci-nerves/content.js';
+    import { mount } from '../../src/labs/g6-sci-nerves/view.js';
+    import { registerSW } from '../../src/core/pwa.js';
+    createLab({ root: document.getElementById('app'), content, mount });
+    registerSW('../../');
+  </script>
+</body>
+</html>
