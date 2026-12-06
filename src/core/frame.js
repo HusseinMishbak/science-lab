@@ -17,7 +17,7 @@ export function createLab({ root, content, mount, homeHref = '../../' }) {
   const back = bridge.inApp()
     ? h('button', { class: 'lab-back', type: 'button', 'aria-label': 'عودة', onclick: () => bridge.close(content.id) }, '→')
     : h('a', { class: 'lab-back', href: homeHref, 'aria-label': 'المختبر' }, '→');
-  const steps = h('div', { class: 'lab-steps' }, STEPS.map(([k, t], i) => h('div', { class: 'lab-step', 'data-k': k }, h('i', {}, String(i + 1)), t)));
+  const steps = h('div', { class: 'lab-steps' }, STEPS.map(([k, t], i) => h('button', { class: 'lab-step', type: 'button', 'data-k': k, onclick: () => { if (k === 'conclude' && flow.stage === 'try') tryConclude(); } }, h('i', {}, String(i + 1)), t)));
   const stage = h('div', { class: 'lab-stage' });
   const toast = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite' });
   const panel = h('div', { class: 'lab-panel' });
@@ -32,7 +32,7 @@ export function createLab({ root, content, mount, homeHref = '../../' }) {
     goal(id) {
       if (!flow.reachGoal(id)) return;
       const g = content.goals.find((x) => x.id === id);
-      say('✓ ' + g.text);
+      say(flow.allGoals() ? '✓ أحسنت! أنجزت كل المهام. اضغط «استنتج»' : '✓ ' + g.text);
       render(id);
     },
     isTry: () => flow.stage === 'try',
@@ -56,6 +56,15 @@ export function createLab({ root, content, mount, homeHref = '../../' }) {
     return b;
   }));
 
+  // «استنتج» من الزر أو من شريط المراحل: يفتح إن اكتملت المهام، وإلا يقول ما الذي بقي.
+  function tryConclude() {
+    if (flow.toConclude()) { toast.classList.remove('show'); render(); globalThis.scrollTo?.({ top: 0, behavior: 'smooth' }); return; }
+    const miss = flow.missingGoals();
+    const first = content.goals.find((g) => g.id === miss[0]);
+    say(`أكمل المهمة أولا: ${first.text}`, 3600);
+    panel.querySelectorAll('.goals li').forEach((li, i) => li.classList.toggle('need', miss.includes(content.goals[i].id)));
+  }
+
   function render(freshGoal) {
     steps.querySelectorAll('.lab-step').forEach((el, i) => {
       const at = STEPS.findIndex(([k]) => k === flow.stage);
@@ -71,8 +80,8 @@ export function createLab({ root, content, mount, homeHref = '../../' }) {
         h('p', { class: 'ask' }, content.predict.ask),
         options(content.predict, (i) => { flow.choosePredict(i); render(); view.onTry?.(); say('هيا نجرب لنعرف!'); })));
     } else if (flow.stage === 'try') {
-      const go = h('button', { class: 'btn' + (flow.allGoals() ? ' ready' : ''), type: 'button', disabled: !flow.allGoals() }, 'استنتج ←');
-      go.addEventListener('click', () => { if (flow.toConclude()) render(); });
+      const go = h('button', { class: 'btn' + (flow.allGoals() ? ' ready' : ' wait'), type: 'button', 'aria-disabled': String(!flow.allGoals()) }, 'استنتج ←');
+      go.addEventListener('click', tryConclude);
       panel.replaceChildren(
         h('div', { class: 'card-box' },
           h('h3', {}, 'مهمتك'),

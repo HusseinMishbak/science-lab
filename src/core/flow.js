@@ -18,6 +18,7 @@ export function createFlow(content, { onDone = () => {}, starred = false } = {})
       return true;
     },
     allGoals: () => f.goalsReached.size === goalIds.size,
+    missingGoals: () => content.goals.map((g) => g.id).filter((id) => !f.goalsReached.has(id)),
     toConclude() {
       if (f.stage !== 'try' || !f.allGoals()) return false;
       f.stage = 'conclude';

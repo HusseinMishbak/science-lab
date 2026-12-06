@@ -64,3 +64,13 @@ test('done lab reopens at predict and keeps star', () => {
   assert.equal(f.goalsReached.size, 0);
   assert.equal(f.starred, true);
 });
+
+test('missingGoals lists unfinished goals in task order', () => {
+  const f = createFlow(content);
+  f.choosePredict(1);
+  assert.deepEqual(f.missingGoals(), ['g1', 'g2']);
+  f.reachGoal('g2');
+  assert.deepEqual(f.missingGoals(), ['g1']);
+  f.reachGoal('g1');
+  assert.deepEqual(f.missingGoals(), []);
+});
