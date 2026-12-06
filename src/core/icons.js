@@ -1,5 +1,6 @@
 // أيقونات مسطحة بسيطة لبطاقات التجارب. SVG داخلي بلا ملفات خارجية.
 export const ICONS = {
+  muscle: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50V24l10-12h8l-4 10 10 4c10 0 16 8 14 16-2 6-10 8-16 6l-8-4-6 6z" fill="#F2A65A" stroke="#18314B" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
   bone: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 14a6 6 0 0 0-8 8l2 2 22 22 2 2a6 6 0 0 0 8 8 6 6 0 0 0 8-8 6 6 0 0 0-8-8l-2-2-22-22-2-2a6 6 0 0 0-8-8z" fill="#EDE6D6" stroke="#18314B" stroke-width="3"/></svg>`,
   brain: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 14c-8 0-12 6-11 12-5 3-5 12 1 15 0 7 7 10 12 8 3 4 10 4 13 0 5 2 12-1 12-8 6-3 6-12 1-15 1-6-3-12-11-12-3-4-10-4-13 0z" fill="#F2A65A"/><path d="M32 14v36M22 26c4 2 6 6 4 10M42 26c-4 2-6 6-4 10" stroke="#18314B" stroke-width="2.5" fill="none"/></svg>`,
   molecule: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 40l14-14 14 14" stroke="#B07A4A" stroke-width="5" fill="none"/><circle cx="32" cy="24" r="11" fill="#3C7BE2"/><circle cx="16" cy="42" r="8" fill="#E2453C"/><circle cx="48" cy="42" r="8" fill="#E2453C"/></svg>`,
