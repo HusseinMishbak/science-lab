@@ -1,5 +1,5 @@
 import { s, h, svgRoot, chips, draggable, readout, resetButton, animator, clamp } from '../../core/controls.js';
-import { DEVICES, parallelRays, convexLensImage } from './model.js';
+import { DEVICES, parallelRays, convexLensImage, mirrorImage } from './model.js';
 
 const W = 800, H = 520;
 const F = 80;                      // البعد البؤري بالبكسل في «الصورة»
@@ -45,10 +45,11 @@ export function mount(stage, tools, api) {
   const bg = s('rect', { width: W, height: H, fill: '#16253A' });
   const raysScene = s('g', {});
   const imageScene = s('g', {});
-  svg.append(defs, bg, raysScene, imageScene);
+  const mirrorScene = s('g', {});
+  svg.append(defs, bg, raysScene, imageScene, mirrorScene);
   stage.append(svg);
 
-  const st = { tab: 'rays', device: 'convex-lens', seen: new Set(), lensX: 300, paperX: 560, sizes: new Set(), t: 1 };
+  const st = { tab: 'rays', device: 'convex-lens', seen: new Set(), lensX: 300, paperX: 560, sizes: new Set(), t: 1, mkind: 'plane', mdist: 1.5, mseen: new Set() };
   const OBJ_X = 120, AXIS = 260, BENCH = 440;
 
   // ── الأشعة
@@ -129,18 +130,79 @@ export function mount(stage, tools, api) {
     }
   }
 
+  // ── المرآة: صفات الصورة (ص١٦٩ والاستقصاء)
+  const MIR_X = 600, MIR_Y = 220;
+  const card = (fill) => s('g', {},
+    s('rect', { x: -110, y: -62, width: 220, height: 124, rx: 12, fill: '#FFFDF6', stroke: '#C9C2B0', 'stroke-width': 4 }),
+    s('text', { x: 18, y: 22, 'text-anchor': 'middle', 'font-size': 58, 'font-weight': 700, fill }, 'اسمي'),
+    s('path', { d: 'M-80 30 V-30 M-94 -14 L-80 -32 L-66 -14', fill: 'none', stroke: '#287C69', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  const mirrorFace = s('rect', { x: MIR_X - 175, y: MIR_Y - 170, width: 350, height: 340, rx: 26, 'stroke-width': 10 });
+  const shine = s('path', { fill: 'none', stroke: '#fff', 'stroke-opacity': 0.5, 'stroke-width': 8, 'stroke-linecap': 'round' });
+  const reflection = s('g', {});
+  const clip = s('clipPath', { id: 'mirclip' }, s('rect', { x: MIR_X - 170, y: MIR_Y - 165, width: 340, height: 330, rx: 22 }));
+  defs.append(clip);
+  const bench = s('g', {});
+  const mStatus = s('text', { x: 400, y: 498, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: '#fff' });
+  mirrorScene.append(
+    s('text', { x: 200, y: 44, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: '#FCE9D4' }, 'البطاقة أمام المرآة'),
+    s('text', { x: MIR_X, y: 34, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: '#FCE9D4' }, 'ما أراه في المرآة'),
+    s('g', { transform: 'translate(200 190)' }, card('#18314B')),
+    bench, mirrorFace, s('g', { 'clip-path': 'url(#mirclip)' }, reflection), shine, mStatus);
+
+  function drawMirror() {
+    const kind = st.mkind;
+    mirrorFace.setAttribute('fill', kind === 'plane' ? '#C9DCE6' : kind === 'concave' ? '#B8D2DF' : '#D5E6EE');
+    mirrorFace.setAttribute('stroke', '#7A8C99');
+    shine.setAttribute('d', kind === 'plane' ? `M${MIR_X - 140} ${MIR_Y - 120} L${MIR_X - 90} ${MIR_Y - 150}`
+      : kind === 'concave' ? `M${MIR_X - 150} ${MIR_Y - 120} Q${MIR_X - 120} ${MIR_Y} ${MIR_X - 150} ${MIR_Y + 120}`
+      : `M${MIR_X - 120} ${MIR_Y - 140} Q${MIR_X - 160} ${MIR_Y} ${MIR_X - 120} ${MIR_Y + 140}`);
+    // المنضدة: المرآة وبعد البطاقة عنها
+    const near = { 0.5: 300, 1.5: 200, 3: 70 }[st.mdist];
+    bench.replaceChildren(
+      s('rect', { x: 40, y: 360, width: 330, height: 10, rx: 5, fill: '#5A6B7D' }),
+      s('rect', { x: 356, y: 300, width: 12, height: 64, rx: 4, fill: '#9FC3D6' }),
+      s('rect', { x: near - 4, y: 318, width: 8, height: 44, rx: 3, fill: '#FFFDF6' }),
+      s('path', { d: `M${near + 8} 392 H350`, stroke: '#FFB020', 'stroke-width': 4, 'stroke-dasharray': '8 6' }),
+      s('text', { x: (near + 356) / 2, y: 424, 'text-anchor': 'middle', 'font-size': 20, fill: '#FCE9D4' }, 'بعد البطاقة عن المرآة'));
+    const r = mirrorImage(kind, st.mdist);
+    reflection.replaceChildren();
+    if (!r) {
+      mStatus.textContent = 'لا تظهر صورة واضحة. قرب البطاقة أو أبعدها.';
+      read.set('غير واضحة');
+      return;
+    }
+    const k = Math.min(1.9, r.size) * 0.8;
+    reflection.append(s('g', { transform: `translate(${MIR_X} ${MIR_Y}) scale(${-k} ${r.upright ? k : -k})`, opacity: 0.92 }, card('#18314B')));
+    const size = r.size > 1.05 ? 'مكبرة' : r.size < 0.95 ? 'مصغرة' : 'مساوية للجسم';
+    const words = `${size}، ${r.upright ? 'معتدلة' : 'مقلوبة'}، معكوسة يمينا ويسارا`;
+    mStatus.textContent = words;
+    read.set(words);
+    if (api.isTry()) {
+      st.mseen.add(`${kind}:${st.mdist}`);
+      const plane = [...st.mseen].filter((x) => x.startsWith('plane:')).length;
+      const concave = [...st.mseen].filter((x) => x.startsWith('concave:')).length;
+      if (plane >= 2 && concave >= 2) api.goal('mirror-image');
+    }
+  }
+  const mkChips = chips({ label: 'نوع المرآة', value: 'plane', items: [{ value: 'plane', label: 'مستوية' }, { value: 'concave', label: 'مقعرة' }, { value: 'convex', label: 'محدبة' }], onPick: (v) => { st.mkind = v; drawMirror(); } });
+  const mdChips = chips({ label: 'بعد البطاقة', value: 1.5, items: [{ value: 0.5, label: 'قريبة' }, { value: 1.5, label: 'متوسطة' }, { value: 3, label: 'بعيدة' }], onPick: (v) => { st.mdist = v; drawMirror(); } });
+
   const devChips = chips({ label: 'الأداة', value: st.device, items: DEVICES.map((d) => ({ value: d.id, label: d.name })), onPick: (id) => { st.device = id; drawRays(); } });
-  const tabs = chips({ label: '', value: 'rays', items: [{ value: 'rays', label: 'الأشعة' }, { value: 'image', label: 'الصورة' }], onPick: (t) => setTab(t) });
+  const tabs = chips({ label: '', value: 'rays', items: [{ value: 'rays', label: 'الأشعة' }, { value: 'image', label: 'الصورة' }, { value: 'mirror', label: 'المرآة' }], onPick: (t) => setTab(t) });
   function setTab(t) {
     st.tab = t;
     raysScene.style.display = t === 'rays' ? '' : 'none';
     imageScene.style.display = t === 'image' ? '' : 'none';
+    mirrorScene.style.display = t === 'mirror' ? '' : 'none';
     devChips.style.display = t === 'rays' ? '' : 'none';
-    read.el.style.display = t === 'image' ? '' : 'none';
-    if (t === 'rays') drawRays(); else { drawImage(); api.say('اسحب العدسة والورقة على المنضدة.'); }
+    mkChips.style.display = mdChips.style.display = t === 'mirror' ? '' : 'none';
+    read.el.style.display = t === 'rays' ? 'none' : '';
+    if (t === 'rays') drawRays();
+    else if (t === 'image') { drawImage(); api.say('اسحب العدسة والورقة على المنضدة.'); }
+    else { drawMirror(); api.say('غير نوع المرآة وبعد البطاقة، وانظر الصورة.'); }
   }
-  const reset = () => { Object.assign(st, { device: 'convex-lens', seen: new Set(), lensX: 300, paperX: 560, sizes: new Set() }); devChips.set('convex-lens'); tabs.set('rays'); setTab('rays'); };
-  tools.append(tabs, devChips, read.el, resetButton(reset));
+  const reset = () => { Object.assign(st, { device: 'convex-lens', seen: new Set(), lensX: 300, paperX: 560, sizes: new Set(), mkind: 'plane', mdist: 1.5, mseen: new Set() }); devChips.set('convex-lens'); mkChips.set('plane'); mdChips.set(1.5); tabs.set('rays'); setTab('rays'); };
+  tools.append(tabs, devChips, mkChips, mdChips, read.el, resetButton(reset));
   setTab('rays');
-  return { reset, onTry: () => (st.tab === 'rays' ? drawRays() : drawImage()) };
+  return { reset, onTry: () => (st.tab === 'rays' ? drawRays() : st.tab === 'image' ? drawImage() : drawMirror()) };
 }

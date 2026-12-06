@@ -18,3 +18,16 @@ export function convexLensImage(objectDist, focal = 1) {
 }
 
 export const planeMirrorImageDist = (objectDist) => objectDist;
+
+// ما يراه الطالب في المرآة (الاستكشاف ص١٦٩ والاستقصاء). u: بعد البطاقة بوحدة البعد البؤري.
+// size: حجم الصورة نسبة إلى الجسم. المرآة المستوية تعكس الكتابة يمينا ويسارا.
+export function mirrorImage(kind, u) {
+  if (kind === 'plane') return { size: 1, upright: true, reversed: true };
+  if (kind === 'convex') return { size: 1 / (u + 1), upright: true, reversed: true };
+  if (kind === 'concave') {
+    if (Math.abs(u - 1) < 0.02) return null;
+    const m = 1 / (u - 1);                 // سالب = صورة معتدلة خلف المرآة
+    return { size: Math.abs(m), upright: m < 0, reversed: true };
+  }
+  return null;
+}
